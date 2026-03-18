@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NDMA Smart Disaster Alert System</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0072BC">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header style="background: linear-gradient(135deg, #0072BC, #005A9E);">
+        <div style="display:flex;align-items:center;justify-content:center;gap:1rem;">
+            <div style="width:60px;height:60px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#0072BC;">🇮🇳</div>
+            <div>
+                <h1 style="color:white;margin:0;font-size:2.2rem;"><strong>NDMA</strong> Smart Disaster Alert System</h1>
+                <p style="color:rgba(255,255,255,0.9);margin:0;font-size:1.1rem;">National Disaster Management Authority - Real-time Alerts</p>
+            </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.2);padding:1rem;margin-top:1rem;border-radius:0 0 20px 20px;">
+            <a href="https://ndma.gov.in" target="_blank" style="color:white;text-decoration:none;font-weight:bold;">Official NDMA Portal →</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="user-status" class="status-bar">
+            <div class="location-search">
+                <input type="text" id="place-search" placeholder="Enter city or place (e.g., Delhi, New York)" value="">
+                <button id="search-btn" title="Search Location"><i class="fas fa-search"></i></button>
+                <div id="search-loading" class="loading" style="display:none;"><i class="fas fa-spinner fa-spin"></i></div>
+            </div>
+            <div class="status-info">
+                <p id="current-loc"><i class="fas fa-map-marker-alt"></i> Location: Central India | Status: <span id="alert-status" class="safe">Safe</span></p>
+                <button id="notify-btn"><i class="fas fa-bell"></i> Enable Alerts</button>
+                <button id="ndma-call" style="background:#0072BC;color:white;border:none;padding:0.8rem 1.5rem;border-radius:20px;cursor:pointer;font-weight:bold;margin-left:0.5rem;"><i class="fas fa-headset"></i> NDMA Helpline</button>
+            </div>
+        </section>
+
+        <section id="alerts">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h2><i class="fas fa-bell"></i> Live Alerts</h2>
+                <button id="admin-toggle" style="background:#0072BC;color:white;border:none;padding:8px 16px;border-radius:20px;cursor:pointer;font-weight:bold;"><i class="fas fa-user-shield"></i> Admin Mode</button>
+            </div>
+            <div id="alert-feed">
+                <div class="alert-placeholder">No active alerts. System monitoring...</div>
+            </div>
+            <div id="admin-form" style="display:none;background:#f8f9fa;padding:1rem;border-radius:10px;margin-top:1rem;">
+                <h3>Add New Alert</h3>
+                <input id="alert-type" placeholder="Type (Flood, Earthquake)" style="width:150px;margin-right:10px;padding:8px;">
+                <input id="alert-msg" placeholder="Message" style="width:300px;margin-right:10px;padding:8px;">
+                <select id="alert-severity" style="padding:8px;margin-right:10px;">
+                    <option value="warning">Warning</option>
+                    <option value="danger">Danger</option>
+                </select>
+                <button onclick="manager.addCustomAlert()" style="background:#28a745;color:white;border:none;padding:10px 20px;border-radius:5px;cursor:pointer;">Add Alert</button>
+            </div>
+        </section>
+
+        <section id="map-section">
+            <h2><i class="fas fa-map"></i> Disaster Map</h2>
+            <div id="map"></div>
+        </section>
+
+        <section id="stats" style="display:none;">
+            <h2><i class="fas fa-chart-bar"></i> Alert Statistics</h2>
+            <canvas id="stats-chart" height="200"></canvas>
+        </section>
+
+        <section id="resources">
+            <h2><i class="fas fa-life-ring"></i> Emergency Resources</h2>
+            <ul>
+                <li><strong>Emergency Hotline:</strong> 112 (All India)</li>
+                <li><strong>Floods:</strong> Move to higher ground. Avoid rivers.</li>
+                <li><strong>Earthquake:</strong> Drop, Cover, Hold On.</li>
+                <li><strong>Cyclone:</strong> Stay indoors, away from windows.</li>
+                <li><a href="https://ndma.gov.in" target="_blank">NDMA Official Portal</a> | <a href="tel:112">Call 112</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 NDMA Smart Disaster Management System | <a href="#" onclick="if('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(r=>r[0].unregister())">Reset Data</a></p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let manager;
+    </script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
